@@ -1,0 +1,6 @@
+{
+  "appId": "it.luca.buonipasto",
+  "appName": "Buoni Pasto",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
