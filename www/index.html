@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Buoni Pasto</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --orange: #ea580c;
+      --orange-soft: #ffedd5;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --red: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 22px 18px 40px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .logo-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Card Risultato */
+    .result-card {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.22);
+      transition: background 0.25s ease;
+    }
+
+    .result-card.warning {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.22);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .result-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.95;
+    }
+
+    .badge-euro {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .result-amount {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 6px 0;
+    }
+
+    .result-sub {
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .result-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Campi Input */
+    .input-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .input-card:focus-within {
+      border-color: #0ea5e9;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.14);
+    }
+
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .bg-green { background: var(--green-soft); color: var(--green); }
+    .bg-orange { background: var(--orange-soft); color: var(--orange); }
+    .bg-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .input-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-info label {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .input-box {
+      width: 84px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      text-align: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: #0ea5e9;
+    }
+
+    .reset-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:active {
+      background: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo-circle">BP</div>
+    <div>
+      <h1>Buoni Pasto</h1>
+      <p>1 buono = 10 € • Chiusura 31 dicembre</p>
+    </div>
+  </div>
+
+  <!-- Risultato principale -->
+  <div class="result-card" id="resultCard">
+    <div class="result-top">
+      <span class="result-label" id="resultTitle">Puoi spendere</span>
+      <span class="badge-euro">10 € / buono</span>
+    </div>
+    <div class="result-amount" id="spendableEuro">0 €</div>
+    <div class="result-sub" id="spendableCount">0 buoni in più spendibili</div>
+
+    <div class="result-footer">
+      <span>Da lasciare in tessera:</span>
+      <strong id="keepText">0 buoni (0 €)</strong>
+    </div>
+  </div>
+
+  <!-- 1. Buoni in tessera -->
+  <div class="input-card">
+    <div class="icon-circle bg-green">💳</div>
+    <div class="input-info">
+      <label for="saldoTessera">Buoni in tessera</label>
+      <span>Disponibili oggi</span>
+    </div>
+    <input type="number" inputmode="numeric" id="saldoTessera" class="input-box" placeholder="0" min="0" />
+  </div>
+
+  <!-- 2. Novembre -->
+  <div class="input-card">
+    <div class="icon-circle bg-orange">📅</div>
+    <div class="input-info">
+      <label for="novembre">Novembre</label>
+      <span>Presenze / buoni del mese</span>
+    </div>
+    <input type="number" inputmode="numeric" id="novembre" class="input-box" placeholder="0" min="0" />
+  </div>
+
+  <!-- 3. Dicembre -->
+  <div class="input-card">
+    <div class="icon-circle bg-purple">🗓️</div>
+    <div class="input-info">
+      <label for="dicembre">Dicembre</label>
+      <span>Presenze / buoni del mese</span>
+    </div>
+    <input type="number" inputmode="numeric" id="dicembre" class="input-box" placeholder="0" min="0" />
+  </div>
+
+  <button class="reset-btn" onclick="resetCampi()">Azzera</button>
+
+  <script>
+    const VALORE_BUONO = 10;
+    const ANTICIPO_INIZIALE = 62;
+
+    const elSaldo = document.getElementById('saldoTessera');
+    const elNov = document.getElementById('novembre');
+    const elDic = document.getElementById('dicembre');
+
+    const elResultCard = document.getElementById('resultCard');
+    const elResultTitle = document.getElementById('resultTitle');
+    const elSpendableEuro = document.getElementById('spendableEuro');
+    const elSpendableCount = document.getElementById('spendableCount');
+    const elKeepText = document.getElementById('keepText');
+
+    function loadSaved() {
+      elSaldo.value = localStorage.getItem('bp_saldo') || '';
+      elNov.value = localStorage.getItem('bp_nov') || '';
+      elDic.value = localStorage.getItem('bp_dic') || '';
+      calcola();
+    }
+
+    function calcola() {
+      const saldo = Math.max(0, parseInt(elSaldo.value) || 0);
+      const nov = Math.max(0, parseInt(elNov.value) || 0);
+      const dic = Math.max(0, parseInt(elDic.value) || 0);
+
+      localStorage.setItem('bp_saldo', elSaldo.value);
+      localStorage.setItem('bp_nov', elNov.value);
+      localStorage.setItem('bp_dic', elDic.value);
+
+      // Buoni che devono restare in tessera
+      const daLasciare = Math.max(0, ANTICIPO_INIZIALE - (nov + dic));
+      // Buoni spendibili in più rispetto a quelli da tenere
+      const spendibili = saldo - daLasciare;
+
+      elKeepText.textContent = `${daLasciare} ${daLasciare === 1 ? 'buono' : 'buoni'} (${daLasciare * VALORE_BUONO} €)`;
+
+      if (spendibili >= 0) {
+        elResultCard.classList.remove('warning');
+        elResultTitle.textContent = 'Puoi spendere';
+        elSpendableEuro.textContent = `${spendibili * VALORE_BUONO} €`;
+        elSpendableCount.textContent = `${spendibili} ${spendibili === 1 ? 'buono' : 'buoni'} spendibili in più`;
+      } else {
+        const sotto = Math.abs(spendibili);
+        elResultCard.classList.add('warning');
+        elResultTitle.textContent = 'Sotto la soglia da tenere';
+        elSpendableEuro.textContent = `0 €`;
+        elSpendableCount.textContent = `Mancano ${sotto} ${sotto === 1 ? 'buono' : 'buoni'} (${sotto * VALORE_BUONO} €)`;
+      }
+    }
+
+    function resetCampi() {
+      elSaldo.value = '';
+      elNov.value = '';
+      elDic.value = '';
+      calcola();
+    }
+
+    [elSaldo, elNov, elDic].forEach(input => {
+      input.addEventListener('input', calcola);
+    });
+
+    loadSaved();
+  </script>
+</body>
+</html>
